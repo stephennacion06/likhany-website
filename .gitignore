@@ -1,0 +1,4 @@
+dist/
+brochure/pages/
+__pycache__/
+.netlify/

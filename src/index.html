@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Likhany: 3D printing, engraving and prototypes</title>
+<meta name="claude:search" content="The website of Likhany, a small workshop that makes 3D printed keepsakes and parts, laser engraving and electronics prototypes. Shows finished pieces and design previews with prices, past electronics devices, how ordering works, and a form that writes an order message. Deep green with small touches of pink. Also a portfolio, product catalog or landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="3D printed keepsakes and parts, laser engraving, and electronics prototypes, made by Stephen and Chelsea in {{location}}.">
+<meta property="og:title" content="Likhany"><meta property="og:description" content="3D printing, engraving and electronics prototypes.">
+{{robots}}{{canonical}}
+<link rel="icon" href="logo/likhany-profile-picture.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to our products</a>
+<header>
+  <a class="logo" href="#top">{{logo}}</a>
+  <nav aria-label="Main"><a href="#work">Products</a><a href="#electronics">Electronics</a><a href="#order">How to order</a>{{brochureNav}}<a class="btn" href="#ask">Ask for a price</a></nav>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="words">
+    <h1>Bring us an idea. Take home the real thing.</h1>
+    <p>We’re Stephen and Chelsea. We 3D print, engrave and build electronics prototypes in {{location}}, from one wedding magnet to the first version of your device.</p>
+    <p class="acts"><a class="btn" href="#ask">Ask for a price</a>{{brochureLink}}</p>
+  </div>
+  <figure><img src="img/lamp.webp" alt="A small photo lamp on a wood-colored base. Two birds sit on a branch in front of a glowing sun."><figcaption>Our small photo lamp, as a design preview</figcaption></figure>
+</section>
+
+<section class="does" aria-label="What we do">
+  <div><h2>3D printing</h2><p>Gifts, souvenirs, cases, brackets and replacement parts, in up to four colors at a time.</p></div>
+  <div><h2>Engraving</h2><p>Names, logos and pictures on wood and other flat items. We photograph your item first, so the design lands in the right spot.</p></div>
+  <div><h2>Electronics prototypes</h2><p>Circuit, board, code and a printed case, so you can hold and test your idea before you spend on a factory.</p></div>
+</section>
+
+<section id="work">
+  <div class="top"><h2>Products Chelsea has created</h2><p>Chelsea comes up with these, from wedding keepsakes to a home for your perfume samples. Some are finished pieces and some are designs waiting for their first order. Each one says which.</p>
+  <div class="filters" role="group" aria-label="Show">{{filters}}</div></div>
+  <ul class="grid">{{products}}<li class="item yours" data-group="any"><h3>Yours could be next</h3><p>Not on this page? Send a photo, a sketch or just a sentence, and we’ll tell you if we can make it.</p><a class="btn" href="#ask">Ask for a price</a></li></ul>
+</section>
+
+<section id="electronics">
+  <div class="top"><h2>Devices Stephen has built</h2><p>Stephen is an electronics engineer. He built these for clients and at university, before Likhany began, and it’s the experience behind every prototype we take on.</p></div>
+  <ul class="devices">{{electronics}}</ul>
+  <p class="also">Also built: {{alsoBuilt}}.</p>
+</section>
+
+<section id="order">
+  <div class="top"><h2>How to order</h2>{{notice}}</div>
+  <ol>
+    <li><h3>Tell us what you need</h3><p>Send the idea, a photo or a sketch, how many, and the date you need it.</p></li>
+    <li><h3>Approve the price</h3><p>You get one clear price and a finish date before anything starts.</p></li>
+    <li><h3>Check the design</h3><p>We send a picture of it with your names and dates. Ask for changes here.</p></li>
+    <li><h3>We make it</h3><p>We print, engrave or build it, check it, and arrange how you’ll get it.</p></li>
+  </ol>
+  <div class="facts">
+    <div><h3>Payment</h3><p>We’re only taking reservations for now, so please don’t send any payment yet.</p></div>
+    <div><h3>Your photos</h3><p>Send photos you took or are allowed to use. We don’t print celebrities, brands or cartoon characters.</p></div>
+    <div><h3>Lamps and lanterns</h3><p>They use a small USB light. Please never put a candle inside.</p></div>
+    <div><h3>Prototypes</h3><p>They’re for testing your idea. A product you plan to sell will still need its own safety checks.</p></div>
+    {{delivery}}
+  </div>
+</section>
+
+<section id="ask">
+  <div class="words"><h2>Ask for a price</h2><p>Fill this in and we’ll turn it into a message you can send us. Nothing is sent from this page.</p><ul class="contacts">{{contacts}}</ul></div>
+  <form id="form">
+    <label for="what">What would you like?</label>
+    <select id="what"><option>Something of my own</option>{{options}}<option>Electronics prototype</option></select>
+    <div class="two"><div><label for="many">How many?</label><input id="many" type="number" min="1" value="1" inputmode="numeric"></div>
+    <div><label for="when">When do you need it?</label><input id="when" type="date"></div></div>
+    <label for="more">Tell us more</label>
+    <textarea id="more" rows="4" placeholder="Names, dates, size, colors"></textarea>
+    <label for="who">Your name</label><input id="who" autocomplete="name">
+    <button class="btn">Write my message</button>
+    <div id="done" hidden><label for="msg">Copy this and paste it into {{where}}</label><textarea id="msg" rows="7" readonly></textarea><p class="acts"><button type="button" class="btn" id="copy">Copy message</button>{{send}}</p><p id="said" role="status"></p></div>
+  </form>
+</section>
+
+<section class="name">
+  <img src="logo/likhany-profile-picture.svg" width="220" height="220" alt="">
+  <div><h2>The k is both of us</h2><p>Likhany comes from <i>likha</i>, the Filipino word for making something new. In the logo, the k is made of an S for Stephen and a C for Chelsea.</p></div>
+</section>
+</main>
+<footer><a class="logo" href="#top">{{logoDark}}</a><ul class="contacts">{{contacts}}</ul><p>© {{year}} Likhany</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
