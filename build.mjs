@@ -22,8 +22,9 @@ const product = (p) => `
 const device = (p) => `
 <li><div class="pic ${p.photo ? 'photo' : 'dark'}"><img src="img/${p.img}" alt="${e(p.alt)}" loading="lazy"></div><h3>${e(p.name)}</h3><p>${e(p.text)}${p.kind ? ` <i>${p.kind}.</i>` : ''}</p></li>`;
 const contacts = [
-  c.email && ['Email', `mailto:${c.email}`, c.email], c.messenger && ['Messenger', c.messenger, 'Send us a message'],
-  c.phone && ['Phone', `tel:${c.phone.replace(/[^+\d]/g, '')}`, c.phone], c.facebook && ['Facebook', c.facebook, 'See our page'],
+  c.phone && ['Call or text', `tel:${c.phone.replace(/[^+\d]/g, '')}`, c.phone], c.messenger && ['Messenger', c.messenger, 'Send us a message'],
+  c.email && ['Email', `mailto:${c.email}`, c.email], c.facebook && ['Facebook', c.facebook, 'Likhany'],
+  c.instagram && ['Instagram', c.instagram, c.instagramName],
   c.tiktok && ['TikTok', c.tiktok, c.tiktokName]].filter(Boolean);
 const slots = {
   robots: c.searchable ? '' : '<meta name="robots" content="noindex">',
@@ -35,8 +36,8 @@ const slots = {
   brochureNav: brochure ? `<a href="${brochure}">Brochure</a>` : '', brochureLink: brochure ? `<a class="btn line" href="${brochure}">Get the brochure</a>` : '',
   notice: c.notice ? `<p class="notice">${e(c.notice)}</p>` : '', delivery: c.delivery ? `<div><h3>Delivery</h3><p>${e(c.delivery)}</p></div>` : '',
   location: e(c.location), contacts: contacts.map(([k, u, t]) => `<li>${k}: <a href="${u}">${e(t)}</a></li>`).join(''),
-  send: c.email ? `<a class="btn line" id="send" data-email="${c.email}" href="mailto:${c.email}">Open in email</a>` : c.messenger ? `<a class="btn line" href="${c.messenger}">Open Messenger</a>` : `<a class="btn line" href="${c.tiktok}">Open our TikTok</a>`,
-  where: c.email ? 'our email' : c.messenger ? 'Messenger' : 'a TikTok message to ' + c.tiktokName,
+  send: (c.messenger ? `<a class="btn line" href="${c.messenger}">Open Messenger</a>` : '') + (c.email ? `<a class="btn line" id="send" data-email="${c.email}" href="mailto:${c.email}">Open in email</a>` : ''),
+  where: ['Messenger', c.phone && `a text to ${c.phone}`, 'an email'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' or $1'),
   year: new Date().getFullYear() < 2027 ? 2027 : new Date().getFullYear(),
 };
 let html = readFileSync('src/index.html', 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in slots)) throw new Error(`Unknown slot ${k}`); return slots[k]; });

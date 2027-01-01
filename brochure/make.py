@@ -3,7 +3,7 @@ Prices and words are here, so change them here and in src/projects.mjs."""
 import json,os,sys,pathlib,qrcode
 R=pathlib.Path(__file__).resolve().parent.parent
 MAP=json.loads(os.environ.get('ASSETS','{}')); OUT=pathlib.Path(os.environ.get('OUT',R/'brochure'/'pages')); OUT.mkdir(parents=True,exist_ok=True)
-CONTACT='https://www.tiktok.com/@stephenmaker06'; HANDLE='@stephenmaker06 on TikTok'
+CONTACT='https://likhany.netlify.app'; HANDLE='likhany.netlify.app'
 def img(n): return MAP.get(n) or f'{"../../src/logo" if n.endswith("svg") else "../../src/img"}/{n}'
 G,P,PD,T,B,I,Q='#083F33','#E83E74','#C9235A','#E4EFEA','#FCE4EC','#0B2B23','#48635B'
 FONT="font-family: 'Hanken Grotesk', sans-serif"
@@ -105,9 +105,9 @@ page('Order','Likhany brochure, electronics and ordering',f'''<div style="backgr
 </ol>
 <p style="margin: 0; color: {Q}">We’re only taking reservations for now, so please don’t send payment yet. Prices are per piece, and we confirm yours before we start. Pictures are design previews, except the magnet on the cover, the phone case and the devices, and the battery monitor is a 3D render. Lamps and lanterns use a USB light, never a candle.</p>
 </div>
-<div style="position: absolute; left: 56px; right: 56px; bottom: 44px; background: {T}; border-radius: 16px; padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 14px"><img src="{img('likhany-logo.svg')}" alt="Likhany" style="display: block; width: 210px; height: 66px"><p style="margin: 0; font-size: 18px; font-weight: 600">Scan to find us, or look for<br>{HANDLE}</p></div>
-{qr}
+<div style="position: absolute; left: 56px; right: 56px; bottom: 40px; background: {T}; border-radius: 16px; padding: 22px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 14px"><img src="{img('likhany-logo.svg')}" alt="Likhany" style="display: block; width: 210px; height: 66px"><p style="margin: 0; font-size: 17px; line-height: 1.45"><b>+63 919 356 7298</b><br>likhanyph@gmail.com<br>likhanyph on Instagram and TikTok</p></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">{qr}<p style="margin: 0; font-size: 16px; font-weight: 600">{HANDLE}</p></div>
 </div>''')
 
 if not MAP:

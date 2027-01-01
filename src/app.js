@@ -8,7 +8,7 @@
   $('form').addEventListener('submit', (ev) => {
     ev.preventDefault();
     const d = $('when').value && new Date($('when').value + 'T00:00').toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' });
-    $('msg').value = ['Hi Likhany! I’d like to ask for a price.', '', `What: ${$('what').value}`, `How many: ${$('many').value || 1}`, d && `Needed by: ${d}`, $('more').value.trim() && `Details: ${$('more').value.trim()}`, $('who').value.trim() && `Name: ${$('who').value.trim()}`].filter((x) => x === '' || x).join('\n');
+    $('msg').value = ['Hi Likhany! I’d like to ask for a price.', '', `What: ${$('what').value}`, `How many: ${$('many').value || 1}`, d && `Needed by: ${d}`, $('more').value.trim() && `Details: ${$('more').value.trim()}`, $('who').value.trim() && `Name: ${$('who').value.trim()}`].filter((x, i) => i === 1 || x).join('\n');
     $('done').hidden = false; $('said').textContent = '';
     const s = $('send'); if (s) s.href = `mailto:${s.dataset.email}?subject=${encodeURIComponent('Price request: ' + $('what').value)}&body=${encodeURIComponent($('msg').value)}`;
     $('msg').focus();

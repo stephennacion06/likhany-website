@@ -3,13 +3,15 @@
 export const config = {
   url: 'https://likhany.netlify.app', // change this if you buy your own address
 
-  // How customers reach you. Fill in at least email or messenger before launch.
-  email: null, // e.g. 'hello@likhany.com'
-  messenger: null, // e.g. 'https://m.me/yourpage'
-  facebook: null, // e.g. 'https://facebook.com/yourpage'
-  phone: null,
-  tiktok: 'https://www.tiktok.com/@stephenmaker06',
-  tiktokName: '@stephenmaker06',
+  // How customers reach you.
+  email: 'likhanyph@gmail.com',
+  messenger: 'https://m.me/61598556021918',
+  facebook: 'https://www.facebook.com/profile.php?id=61598556021918',
+  phone: '+63 919 356 7298',
+  instagram: 'https://www.instagram.com/likhanyph/',
+  instagramName: '@likhanyph',
+  tiktok: 'https://www.tiktok.com/@likhanyph',
+  tiktokName: '@likhanyph',
 
   location: 'the Philippines', // e.g. 'Quezon City'
   delivery: null, // one sentence, e.g. 'We ship nationwide by courier.'
