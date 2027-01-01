@@ -20,6 +20,10 @@ To remake the brochure: `pip install playwright qrcode pypdf pymupdf`, `playwrig
 
 Netlify builds the site from the `main` branch. Every change saved there updates the live site. The settings are in `netlify.toml`.
 
+## Request form
+
+Netlify Forms receives the `price-request` form and emails each request. Files arrive through Netlify, 8 MB at most per request. Requests are also listed in Netlify under Forms. Change who gets the emails there, under Submission notifications.
+
 ## Dates and settings
 
 - Remove the Valentine's Day notice in `src/config.mjs` after February 5, 2027.

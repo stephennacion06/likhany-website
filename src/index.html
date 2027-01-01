@@ -63,18 +63,31 @@
 </section>
 
 <section id="ask">
-  <div class="words"><h2>Ask for a price</h2><p>Fill this in and we’ll turn it into a message you can send us. Nothing is sent from this page.</p><ul class="contacts">{{contacts}}</ul></div>
-  <form id="form">
+  <div class="words"><h2>Ask for a price</h2><p>Tell us what you have in mind and we’ll reply with a price. If you’d rather talk, reach us here:</p><ul class="contacts">{{contacts}}</ul></div>
+  <form id="form" name="price-request" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="website">
+    <input type="hidden" name="subject" id="subject" data-remove-prefix value="New price request from the website">
+    <p hidden><label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off"></label></p>
     <label for="what">What would you like?</label>
-    <select id="what"><option>Something of my own</option>{{options}}<option>Electronics prototype</option></select>
-    <div class="two"><div><label for="many">How many?</label><input id="many" type="number" min="1" value="1" inputmode="numeric"></div>
-    <div><label for="when">When do you need it?</label><input id="when" type="date"></div></div>
+    <select id="what" name="item"><option>Something of my own</option>{{options}}<option>Electronics prototype</option></select>
+    <div class="two"><div><label for="many">How many?</label><input id="many" name="quantity" type="number" min="1" value="1" inputmode="numeric"></div>
+    <div><label for="when">When do you need it?</label><input id="when" name="needed-by" type="date"></div></div>
     <label for="more">Tell us more</label>
-    <textarea id="more" rows="4" placeholder="Names, dates, size, colors"></textarea>
-    <label for="who">Your name</label><input id="who" autocomplete="name">
-    <button class="btn">Write my message</button>
-    <div id="done" hidden><label for="msg">Copy this, then send it by {{where}}</label><textarea id="msg" rows="7" readonly></textarea><p class="acts"><button type="button" class="btn" id="copy">Copy message</button>{{send}}</p><p id="said" role="status"></p></div>
+    <textarea id="more" name="details" rows="4" required placeholder="Names, dates, size, colors"></textarea>
+    <label for="files">Add photos or files <span class="opt">(optional)</span></label>
+    <input id="files" type="file" multiple accept="image/*,.heic,.heif,.pdf,.stl,.3mf,.step,.stp,.obj,.svg" aria-describedby="filehelp">
+    <p class="help" id="filehelp">Up to 3 files: photos, a sketch, a PDF or a 3D file (STL, 3MF, STEP or OBJ), 7 MB in total.</p>
+    <ul id="picked"></ul>
+    <p hidden><input type="file" name="file-1"><input type="file" name="file-2"><input type="file" name="file-3"></p>
+    <label for="who">Your name</label><input id="who" name="name" required autocomplete="name">
+    <div class="pair"><div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+    <div><label for="mobile">Mobile number</label><input id="mobile" name="mobile" type="tel" autocomplete="tel"></div></div>
+    <p class="help">Give us at least one of these so we can reply.</p>
+    <p id="problem" role="alert"></p>
+    <button class="btn" id="go">Send request</button>
+    <p class="help">We only use your details and files to answer this request. They reach us through Netlify, which runs this website.</p>
+    <div id="done" hidden><label for="msg">Your message</label><textarea id="msg" rows="7" readonly></textarea><p class="acts"><button type="button" class="btn" id="copy">Copy message</button>{{send}}</p><p id="said" role="status"></p></div>
   </form>
+  <div id="sent" tabindex="-1" hidden><h3>We got your request</h3><p id="sentwho"></p><button type="button" class="btn line" id="again">Send another request</button></div>
 </section>
 
 <section class="name">
