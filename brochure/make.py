@@ -49,7 +49,7 @@ def item(p,name,text,price=None,span=1):
   return f'<div style="grid-column: span {span}; display: flex; flex-direction: column; gap: 8px">{p}<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 style="margin: 0; font-size: 19px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em">{name}</h2>{pr}</div><p style="margin: 0; color: {Q}">{text}</p></div>'
 def h1(t,c=G): return f'<h1 style="margin: 0; font-size: 46px; line-height: 1.04; letter-spacing: -0.03em; font-weight: 700; color: {c}">{t}</h1>'
 
-page('Main','Likhany brochure, cover',f'''<div style="width: 794px; height: 630px; box-sizing: border-box; padding: 44px; background: {T}"><img src="{img('lamp.webp')}" alt="A small photo lamp with two birds on a branch in front of a glowing sun" style="display: block; width: 100%; height: 100%; object-fit: contain"></div>
+page('Main','Likhany brochure, cover',f'''<img src="{img('made-church-magnet.jpg')}" alt="A hand holding a church-shaped wedding magnet with a couple’s names and date" style="display: block; width: 794px; height: 630px; object-fit: cover; object-position: 50% 72%">
 <div style="padding: 48px 56px 0; display: flex; flex-direction: column; gap: 26px">
 <h1 style="margin: 0; font-size: 66px; line-height: 1; letter-spacing: -0.035em; font-weight: 700">Bring us an idea. Take home the real thing.</h1>
 <p style="margin: 0; font-size: 21px; line-height: 1.4; max-width: 600px">3D printing, engraving and electronics prototypes, made in the Philippines by Stephen and Chelsea.</p>
@@ -103,7 +103,7 @@ page('Order','Likhany brochure, electronics and ordering',f'''<div style="backgr
 {step(3,'Check the design','Ask for changes before we start.')}
 {step(4,'We make it','And arrange how you’ll get it.')}
 </ol>
-<p style="margin: 0; color: {Q}">We’re only taking reservations for now, so please don’t send payment yet. Prices are per piece, and we confirm yours before we start. Pictures are design previews, except the phone case and the devices, and the battery monitor is a 3D render. Lamps and lanterns use a USB light, never a candle.</p>
+<p style="margin: 0; color: {Q}">We’re only taking reservations for now, so please don’t send payment yet. Prices are per piece, and we confirm yours before we start. Pictures are design previews, except the magnet on the cover, the phone case and the devices, and the battery monitor is a 3D render. Lamps and lanterns use a USB light, never a candle.</p>
 </div>
 <div style="position: absolute; left: 56px; right: 56px; bottom: 44px; background: {T}; border-radius: 16px; padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 14px"><img src="{img('likhany-logo.svg')}" alt="Likhany" style="display: block; width: 210px; height: 66px"><p style="margin: 0; font-size: 18px; font-weight: 600">Scan to find us, or look for<br>{HANDLE}</p></div>
